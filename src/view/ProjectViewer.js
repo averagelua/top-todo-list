@@ -62,6 +62,7 @@ projectActionButtonsContainer.addEventListener("click", event => {
     if (event.target.parentElement.id == "delete-project-btn") {
         DeleteConfirmationPrompt.promptDelete(deleted => {
             if (deleted) deleteCurrentProject();
+            updateProjectView(ProjectCollector.projects[0]);
         })
     } else if (event.target.parentElement.id == "edit-project-btn") {
 
