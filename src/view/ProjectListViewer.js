@@ -1,29 +1,15 @@
 import * as ProjectCollector from "../service/ProjectCollector.js";
 import * as ProjectViewer from "./ProjectViewer.js";
-import config from "../config.json" with { type: "json" };
 
 const projectList = document.querySelector("#project-list");
 const addNewProjectButton = document.querySelector("#add-new-project-btn");
 const newProjectNameInput = document.querySelector("#new-project-name-input");
-
-// TODO: consider rewriting projectlistviewer to handle current project to send to updateProjectView
-let currentProjectIdx;
-
-function viewProject(project) {
-    ProjectViewer.updateProjectView(project);
-}
 
 export function updateProjectList() {
     // clear old project buttons
     projectList.replaceChildren(addNewProjectButton, newProjectNameInput);
 
     ProjectCollector.loadProjects();
-
-    if (ProjectCollector.projects.length == 0) {
-        // create new default project
-        const newProjectId = ProjectCollector.createProject(config.DEFAULT_PROJECT_NAME);
-        ProjectViewer.updateProjectView(ProjectCollector.getProject(newProjectId));
-    }
 
     for (const project of ProjectCollector.projects) {
         // create project buttons
