@@ -1,9 +1,11 @@
 import * as ProjectCollector from "../service/ProjectCollector.js";
+import * as ProjectListViewer from "./ProjectListViewer.js";
+import * as DeleteConfirmationPrompt from "./DeleteConfirmationPrompt.js";
 import config from "../config.json" with { type: "json" };
 import { intlFormatDistance } from "date-fns";
 
 const projectTitleLabel = document.querySelector("#project-name");
-const projectActionButtonsContainer = document.querySelector("#action-buttons");
+const projectActionButtonsContainer = document.querySelector("#project-action-btns");
 const todoItemListContainer = document.querySelector("#todo-item-list");
 const addTodoButton = document.querySelector("#add-todo-btn");
 
@@ -23,7 +25,7 @@ export function updateProjectView(project) {
         if (config.PRIORITY_DISPLAY_ORDER.indexOf(todoItemA.priority) < config.PRIORITY_DISPLAY_ORDER.indexOf(todoItemB)) return -1;
         return todoItemB.dueDate - todoItemA.dueDate;
     });
-    
+
     // create todo items
     for (const [id, todoItem] of sortedTodoItems) {
         const listItem = document.createElement("li");
@@ -37,10 +39,31 @@ export function updateProjectView(project) {
         todoItemButton.appendChild(todoNameLabel);
 
         const todoDueDateLabel = document.createElement("p");
-        todoDueDateLabel.textContent = intlFormatDistance(todoItem.dueDate, new Date());
+        todoDueDateLabel.textContent = `Due: ${intlFormatDistance(todoItem.dueDate, new Date())}`;
         todoItemButton.appendChild(todoDueDateLabel);
 
         listItem.appendChild(todoItemButton);
         todoItemListContainer.appendChild(listItem);
     }
+
+    currentProject = project;
 }
+
+function deleteCurrentProject() {
+    ProjectCollector.deleteProject(currentProject.id);
+    ProjectListViewer.updateProjectList();
+}
+
+projectActionButtonsContainer.addEventListener("click", event => {
+    if (event.currentTarget == event.target || currentProject == undefined) {
+        return;
+    }
+
+    if (event.target.parentElement.id == "delete-project-btn") {
+        DeleteConfirmationPrompt.promptDelete(deleted => {
+            if (deleted) deleteCurrentProject();
+        })
+    } else if (event.target.parentElement.id == "edit-project-btn") {
+
+    }
+})
