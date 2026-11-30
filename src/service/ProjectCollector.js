@@ -8,17 +8,21 @@ export function loadProjects() {
         projects = JSON.parse(savedProjects)
             .map(projectData => Project.fromJSON(projectData));
     }
+    // console.log(`loadProjects:`, projects);
 }
 
 export function saveProjects() {
     localStorage.setItem("projects", JSON.stringify(projects));
+    // console.log(`saveProjects: ${JSON.stringify(projects)}`);
 }
 
 export function createProject(name) {
     const projectId = crypto.randomUUID();
     const newProject = new Project(name, projectId)
     projects.push(newProject);
+    // console.log(`createProject: ${name}, ${newProject.id}`);
 
+    saveProjects();
     return projectId;
 }
 
@@ -27,9 +31,11 @@ export function getProject(id) {
 }
 
 export function deleteProject(id) {
-    const projectIdx = projects.findIndex((project) => project.id);
+    // console.log(`deleteProject id: ${id}`);
+    const projectIdx = projects.findIndex((project) => project.id == id);
     if (projectIdx == -1) {
         throw new Error(`Project id ${id} doesn't exist`);
     }
     projects.splice(projectIdx, 1);
+    saveProjects();
 }
