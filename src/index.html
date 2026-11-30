@@ -18,13 +18,14 @@
                 <button>Project 1</button>
                 <button>Project 2</button>
                 <button id="add-new-project-btn">Add new +</button>
+                <input type="text" id="new-project-name-input" hidden>
             </div>
         </div>
         <div id="project-view">
             <h1 id="project-name">Project 1</h1>
-            <div class="action-buttons">
-                <button><img src="assets/icons/delete.svg"></button>
-                <button><img src="assets/icons/edit.svg"></button>
+            <div id="project-action-btns" class="action-buttons">
+                <button id="delete-project-btn"><img src="assets/icons/delete.svg"></button>
+                <button id="edit-project-btn"><img src="assets/icons/edit.svg"></button>
             </div>
             <div class="divider"></div>
             <ul id="todo-item-list">
@@ -63,7 +64,7 @@
         </div>
         <div class="modal-header">
             <h1>Example Task 1</h1>
-            <div class="action-buttons">
+            <div id="todo-action-btns" class="action-buttons">
                 <button><img src="assets/icons/delete.svg"></button>
                 <button><img src="assets/icons/edit.svg"></button>
             </div>
@@ -147,7 +148,7 @@
     <dialog id="delete-confirmation">
         <div class="delete-confirmation-container">
             <h2>Are you sure?</h2>
-            <div class="choice-buttons">
+            <div id="delete-confirmation-btns" class="choice-buttons">
                 <button class="delete-button">Delete</button>
                 <button class="cancel-button">Cancel</button>
             </div>
