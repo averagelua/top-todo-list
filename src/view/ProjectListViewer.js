@@ -5,6 +5,8 @@ const projectList = document.querySelector("#project-list");
 const addNewProjectButton = document.querySelector("#add-new-project-btn");
 const newProjectNameInput = document.querySelector("#new-project-name-input");
 
+let currentViewingProjectId;
+
 export function updateProjectList() {
     // clear old project buttons
     projectList.replaceChildren(addNewProjectButton, newProjectNameInput);
@@ -17,6 +19,16 @@ export function updateProjectList() {
         newProjectButton.textContent = project.name;
         newProjectButton.dataset.id = project.id;
         projectList.appendChild(newProjectButton);
+    }
+
+    // update project viewer
+    let currentViewingProject = ProjectCollector.getProject(currentViewingProjectId);
+    if (currentViewingProject) {
+        ProjectViewer.updateProjectView(currentViewingProject);
+    } else {
+        currentViewingProject = ProjectCollector.projects[0];
+        currentViewingProjectId = currentViewingProject.id;
+        ProjectViewer.updateProjectView(currentViewingProject);
     }
 }
 
@@ -62,6 +74,6 @@ projectList.addEventListener("click", event => {
         return;
     }
 
-    const project = ProjectCollector.getProject(projectId);
-    ProjectViewer.updateProjectView(project);
+    currentViewingProjectId = projectId;
+    ProjectViewer.updateProjectView(ProjectCollector.getProject(projectId));
 });

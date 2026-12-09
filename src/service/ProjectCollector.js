@@ -1,4 +1,5 @@
 import Project from "../model/Project.js";
+import config from "../config.json" with { type: "json" };
 import { serializeProjects, deserializeProjects } from "../util/ProjectSerializer.js";
 
 export let projects = [];
@@ -14,6 +15,7 @@ export function loadProjects() {
     if (savedProjects) {
         projects = deserializeProjects(savedProjects);
     }
+    ensureDefaultProject();
     console.log(`loadProjects:`, projects);
 }
 

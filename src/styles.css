@@ -101,6 +101,10 @@ dialog::backdrop {
     margin-bottom: 10px;
 }
 
+#project-name-input {
+    font-size: 3.75rem;
+}
+
 .action-buttons button {
     width: 40px;
     aspect-ratio: 1;

@@ -6,6 +6,7 @@ import { intlFormatDistance } from "date-fns";
 
 const projectTitleLabel = document.querySelector("#project-name");
 const projectActionButtonsContainer = document.querySelector("#project-action-btns");
+const projectNameInput = document.querySelector("#project-name-input");
 const todoItemListContainer = document.querySelector("#todo-item-list");
 const addTodoButton = document.querySelector("#add-todo-btn");
 
@@ -49,10 +50,39 @@ export function updateProjectView(project) {
     currentProject = project;
 }
 
+function submitNewProjectName() {
+    const newProjectName = projectNameInput.value;
+    currentProject.name = newProjectName;
+    ProjectCollector.saveProjects();
+    ProjectListViewer.updateProjectList();
+}
+
+function showProjectTitleInput() {
+    projectNameInput.hidden = false;
+    projectTitleLabel.hidden = true;
+
+    projectNameInput.value = currentProject.name;
+    projectNameInput.focus();
+}
+
+function hideProjectTitleInput() {
+    projectNameInput.hidden = true;
+    projectTitleLabel.hidden = false;
+    projectNameInput.value = "";
+}
+
 function deleteCurrentProject() {
     ProjectCollector.deleteProject(currentProject.id);
     ProjectListViewer.updateProjectList();
 }
+
+projectNameInput.addEventListener("blur", hideProjectTitleInput);
+projectNameInput.addEventListener("keypress", event => {
+    if (event.code == "Enter") {
+        submitNewProjectName();
+        hideProjectTitleInput();
+    }
+});
 
 projectActionButtonsContainer.addEventListener("click", event => {
     if (event.currentTarget == event.target || currentProject == undefined) {
@@ -62,9 +92,8 @@ projectActionButtonsContainer.addEventListener("click", event => {
     if (event.target.parentElement.id == "delete-project-btn") {
         DeleteConfirmationPrompt.promptDelete(deleted => {
             if (deleted) deleteCurrentProject();
-            updateProjectView(ProjectCollector.projects[0]);
         })
     } else if (event.target.parentElement.id == "edit-project-btn") {
-
+        showProjectTitleInput();
     }
 })
