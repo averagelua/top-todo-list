@@ -13,10 +13,10 @@ export default class Project {
     static fromJSON(data) {
         const newProject = new Project(data.name, data.id);
 
-        for (const [todoItemId, todoItem] of Object.entries(data.todolist.items)) {
+        for (const [todoItemId, todoItem] of data.todolist.items) {
             const newTodoItem = new TodoItem(todoItem.title, todoItem.description, new Date(todoItem.dueDate), todoItem.priority);
 
-            for (const checklistItem in todoItem.checklist.items) {
+            for (const [_, checklistItem] of todoItem.checklist.items) {
                 const newChecklistItem = new ChecklistItem(checklistItem.description);
                 if (checklistItem.completed) {
                     newChecklistItem.toggle();

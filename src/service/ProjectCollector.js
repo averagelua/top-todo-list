@@ -1,5 +1,5 @@
 import Project from "../model/Project.js";
-import config from "../config.json" with { type: "json" };
+import { serializeProjects, deserializeProjects } from "../util/ProjectSerializer.js";
 
 export let projects = [];
 
@@ -12,17 +12,13 @@ function ensureDefaultProject() {
 export function loadProjects() {
     const savedProjects = localStorage.getItem("projects")
     if (savedProjects) {
-        projects = JSON.parse(savedProjects)
-            .map(projectData => Project.fromJSON(projectData));
-        ensureDefaultProject();
+        projects = deserializeProjects(savedProjects);
     }
-    // console.log(`loadProjects:`, projects);
+    console.log(`loadProjects:`, projects);
 }
 
 export function saveProjects() {
-    // TODO: Map serializes to empty object, must use replacer/reviver
-    localStorage.setItem("projects", JSON.stringify(projects));
-    // console.log(`saveProjects: ${JSON.stringify(projects)}`);
+    localStorage.setItem("projects", serializeProjects(projects));
 }
 
 export function createProject(name) {
