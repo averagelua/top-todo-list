@@ -27,7 +27,8 @@ One challenge along the way was figuring out how to serialize and deserialize pr
 ├── src/
 │   ├── model/     # Data classes (projects, todos, checklists)
 │   ├── view/      # Code that builds and updates the page
-│   ├── service/   # Managing and saving projects
+│   ├── service/   # Managing projects
+|   ├── util/      # Container for shared functions
 │   ├── assets/    # Icons and fonts
 │   ├── index.html
 │   ├── index.js
